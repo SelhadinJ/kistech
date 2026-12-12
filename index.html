@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kistech: Portable Tech Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e31b23;--dk:#e0121a;--nav:#111214;--nav2:#1c1e21;--bg:#f2f0ec;--card:#fff;--ink:#17110f;--mute:#5f5752;--line:#ddd8d1;--yel:#ffd814;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0e10;--card:#181a1d;--ink:#f4f1ec;--mute:#a79f98;--line:#2e3135}}
+:root[data-theme="dark"]{--bg:#0d0e10;--card:#181a1d;--ink:#f4f1ec;--mute:#a79f98;--line:#2e3135}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Barlow,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:30}
+a{color:inherit;text-decoration:none}
+.disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb347;outline-offset:2px}
+.top{position:relative;z-index:20;background:var(--nav);color:#fff}
+.ann{background:var(--red);text-align:center;font-weight:600;font-size:14px;padding:5px 10px}
+.bar{display:flex;gap:10px;align-items:center;padding:10px 14px;max-width:1300px;margin:auto;flex-wrap:wrap}
+.logo{background:var(--red);font-size:26px;padding:1px 14px;border-radius:7px;line-height:1.3;box-shadow:0 0 18px rgba(227,27,35,.55)}
+.search{flex:1 1 240px;display:flex;min-width:180px}
+.search input{flex:1;min-width:0;border:0;border-radius:8px 0 0 8px;padding:10px 12px;font:inherit;background:#fff;color:#111}
+.search button{border:0;background:var(--red);color:#fff;border-radius:0 8px 8px 0;padding:0 16px;font-weight:700}
+.ic{position:relative;background:none;border:1px solid transparent;color:#fff;border-radius:8px;padding:6px 10px;font-weight:600}
+.ic:hover{border-color:#fff}
+.ic b{position:absolute;top:-4px;right:-2px;background:var(--red);border-radius:10px;font-size:12px;min-width:19px;padding:0 5px;text-align:center}
+.cats{background:var(--nav2);display:flex;gap:4px;padding:0 10px;overflow-x:auto;white-space:nowrap}
+.cats button{background:none;border:0;border-bottom:3px solid transparent;color:#ddd;font-weight:500;padding:9px 12px}
+.cats button[aria-pressed="true"],.cats button:hover{color:#fff;border-bottom-color:var(--red)}
+main{max-width:1300px;margin:auto;padding:14px}
+.hero{position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(circle at 75% 40%,#6a0b10,#17090a 60%,#0c0c0d);color:#fff;display:grid;gap:10px;padding:34px 26px;grid-template-columns:1fr;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr 1fr;padding:44px 48px}}
+.pill{display:inline-block;background:var(--red);padding:4px 14px;border-radius:8px;font-weight:700;font-size:14px;letter-spacing:.05em}
+.hero h1{font:400 clamp(44px,9vw,92px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:12px 0;text-shadow:0 0 28px rgba(227,27,35,.8)}
+.hero h1 em{font-style:normal;color:var(--red);text-shadow:none}
+.hero p{max-width:40ch;font-size:18px;color:#ece4de;margin:0 0 18px}
+.btn{display:inline-block;border:0;background:var(--red);color:#fff;border-radius:10px;padding:12px 24px;font-weight:700;text-align:center;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(227,27,35,.5)}
+.btn.wh{background:#fff;color:var(--red)}
+.btn.ol{background:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.yl{background:var(--yel);color:#111}
+.scene{perspective:1100px;height:400px;display:grid;place-items:center;--w:170px}
+@media(max-width:520px){.scene{height:340px;--w:140px}}
+.wob{transform-style:preserve-3d;transform:rotateX(var(--rx,-8deg));transition:transform .2s}
+.ring{position:relative;width:var(--w);height:calc(var(--w)*1.7);transform-style:preserve-3d;animation:spin 24s linear infinite}
+.scene:hover .ring{animation-play-state:paused}
+.face{position:absolute;inset:0;border-radius:14px;overflow:hidden;border:3px solid #fff;background:#111;box-shadow:0 0 34px rgba(227,27,35,.65);transform:rotateY(calc(var(--i)*360deg/var(--n,4))) translateZ(calc(var(--w)*var(--r,1.15)))}
+.face img{width:100%;height:100%;object-fit:cover;object-position:top}
+.glow{position:absolute;width:300px;height:60px;background:radial-gradient(ellipse,rgba(227,27,35,.6),transparent 70%);bottom:18px;left:50%;transform:translateX(-50%)}
+@keyframes spin{to{transform:rotateY(-360deg)}}
+.mq{overflow:hidden;background:var(--red);color:#fff;margin:14px 0;border-radius:10px;font-size:20px}
+.mq div{display:inline-block;white-space:nowrap;padding:8px 0;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.trust{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:6px}
+.trust div{background:var(--card);border-radius:12px;padding:14px 16px;border-left:5px solid var(--red)}
+.trust b{display:block;font:400 20px Anton,Impact,sans-serif;text-transform:uppercase}
+.trust span{color:var(--mute);font-size:15px}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:20px 2px 10px}
+.hd h2{margin:0;font-size:clamp(28px,5vw,40px)}
+.hd select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{position:relative;background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);transition:box-shadow .2s}
+.card:hover{box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.tl{perspective:800px}
+.ph{display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#111;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.heart{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:19px;line-height:1}
+.heart[aria-pressed="true"]{background:var(--red)}
+.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:5px;letter-spacing:.04em}
+.card h3{margin:2px 0 0;font:600 17px/1.25 Barlow}
+.card h3 a:hover{color:var(--red)}
+.sub{margin:0;color:var(--mute);font-size:14px;flex:1}
+.pr{margin:0;font:600 18px Barlow}
+.pr small{color:var(--mute);font-weight:400;font-size:14px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+.crumb{display:inline-block;margin:2px 0 12px;font-weight:600;color:var(--red)}
+.pd{display:grid;gap:22px;background:var(--card);border-radius:16px;padding:20px;grid-template-columns:1fr}
+@media(min-width:900px){.pd{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 290px}}
+.gal{display:flex;gap:10px}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbs button{width:50px;height:64px;padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:#111}
+.thumbs button[aria-pressed="true"]{border-color:var(--red)}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:top}
+.main{flex:1;min-width:0;perspective:900px}
+.main img{width:100%;max-height:660px;object-fit:contain;border-radius:12px;transition:transform .15s ease-out;background:#111}
+.info h1{font:400 clamp(28px,4vw,40px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 8px}
+.info hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.info h4{margin:0 0 6px;font:700 17px Barlow}
+.info ul{margin:0;padding-left:20px}
+.info li{margin:0 0 5px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.opts button{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:7px 15px;border-radius:9px;font-weight:500}
+.opts button[aria-pressed="true"]{border-color:var(--red);color:var(--red);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;width:38%;background:rgba(127,127,127,.1)}
+.buy{border:2px solid var(--red);border-radius:14px;padding:16px;align-self:start;display:flex;flex-direction:column;gap:10px}
+.buy .pr{font-size:22px}
+.ok{color:#0a8a2a;font-weight:700}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+.cta{margin-top:26px;background:var(--red);color:#fff;border-radius:16px;padding:34px 20px;text-align:center}
+.cta h2{margin:0 0 12px;font-size:clamp(30px,6vw,56px)}
+footer{background:var(--nav);color:#bbb;text-align:center;padding:24px 14px calc(24px + env(safe-area-inset-bottom,0px));margin-top:26px;font-size:14px}
+footer a{color:#fff;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.ov.open{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--card);z-index:41;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dr.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:28px}
+.x{background:none;border:0;color:var(--ink);font-size:26px}
+.dl{flex:1;overflow:auto;padding:10px 16px}
+.it{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:80px;object-fit:cover;object-position:top;border-radius:8px}
+.it b{display:block;font-size:15px;line-height:1.2}
+.it small{color:var(--mute)}
+.df{padding:14px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#111;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.3s;z-index:60;border-left:5px solid var(--red)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{padding:34px;text-align:center;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* top sliding announcement */
+.ann{overflow:hidden;white-space:nowrap;padding:0;text-align:left;letter-spacing:.04em}
+.ann .trk{display:flex;width:max-content;animation:ann 30s linear infinite}
+.ann:hover .trk{animation-play-state:paused}
+.ann .hf{display:flex;flex:none}
+.ann .hf a{display:inline-block;padding:7px 26px;font-weight:700}
+.ann .hf a::after{content:"★";margin-left:52px;color:#ffd0d2}
+@keyframes ann{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ann .trk{width:auto;justify-content:center}.ann .hf+.hf{display:none}.ann .hf a::after{content:none}}
+/* stock tags: green */
+.tag{display:inline-flex;align-items:center;gap:6px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.tag.in{background:#0f9d4a;color:#fff}
+.tag.lim{background:#b8f23c;color:#12310a}
+.ok{color:#12a150}
+/* floating cart */
+.fcart{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700;box-shadow:0 8px 24px rgba(227,27,35,.5);transform:translateY(90px);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}
+.fcart.on{transform:none;opacity:1;pointer-events:auto}
+.fcart b{background:#fff;color:var(--red);border-radius:10px;min-width:22px;padding:0 6px;text-align:center}
+/* compact cart form */
+.df{max-height:50vh;overflow:auto;gap:8px}
+.fm{display:grid;gap:8px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:359px){.r2{grid-template-columns:1fr}}
+.fm input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:400 16px Barlow,system-ui,sans-serif;background:var(--card);color:var(--ink)}
+.fm .bad{border-color:var(--red);box-shadow:0 0 0 2px rgba(227,27,35,.25)}
+/* footer */
+footer.ft{position:relative;overflow:hidden;margin-top:40px;background:radial-gradient(120% 90% at 50% 0%,#2a0b0e 0%,#121315 55%,#0a0a0b 100%);color:#c7bfb8;text-align:left;font-size:15px;padding:0}
+footer.ft::before{content:"";display:block;height:5px;background:linear-gradient(90deg,#e31b23,#ff7a3d,#e31b23,#ff7a3d);background-size:300% 100%;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.ft .orb{position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(227,27,35,.28);filter:blur(90px);right:-120px;top:-80px;pointer-events:none}
+.ftin{position:relative;max-width:1300px;margin:auto;display:grid;gap:34px;grid-template-columns:1.3fr .8fr 1.2fr;padding:46px 18px 10px}
+@media(max-width:820px){.ftin{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:480px){.ftin{grid-template-columns:1fr}}
+.ft .logo{display:inline-block;color:#fff;font-size:30px}
+.fbrand p{font:400 clamp(30px,5vw,46px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;margin:16px 0 8px;max-width:11ch}
+.fbrand p em{font-style:normal;color:var(--red);text-shadow:0 0 22px rgba(227,27,35,.7)}
+.fbrand small{display:block;margin-bottom:18px;max-width:36ch}
+.go{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border-radius:999px;padding:12px 22px;font-weight:700;box-shadow:0 0 0 0 rgba(227,27,35,.6);animation:pulse 2.4s infinite}
+.go:hover{background:var(--dk)}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(227,27,35,0)}100%{box-shadow:0 0 0 0 rgba(227,27,35,0)}}
+.ft h4{margin:0 0 14px;font:400 20px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ft li button{background:none;border:0;padding:0;color:#c7bfb8;font:inherit;font-size:16px;text-align:left;display:inline-flex;gap:8px;align-items:center}
+.ft li button::before{content:"→";color:var(--red);font-weight:700;transition:transform .2s}
+.ft li button:hover{color:#fff}
+.ft li button:hover::before{transform:translateX(5px)}
+.cc{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;transition:background .2s,transform .2s}
+.cc:hover{background:rgba(255,255,255,.1);transform:translateX(4px)}
+.cc i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 0 14px rgba(227,27,35,.55)}
+.cc small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9c948d}
+.cc b{display:block;color:#fff;font-size:17px}
+.giant{position:relative;text-align:center;font:400 clamp(70px,21vw,300px)/.82 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;background:linear-gradient(180deg,rgba(227,27,35,.75),rgba(227,27,35,0) 88%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;margin:34px 0 -.1em;user-select:none;pointer-events:none}
+.fbot{position:relative;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.55)}
+.fbi{max-width:1300px;margin:auto;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.fbi button{background:none;border:1px solid #4a4d52;color:#fff;border-radius:999px;padding:6px 14px;font-weight:600}
+.fbi button:hover{border-color:#fff}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="ann"><div class="trk"><div class="hf"><a href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a><a href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a><a href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a><a href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a><a href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a><a href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a></div><div class="hf" aria-hidden="true"><a tabindex="-1" href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a><a tabindex="-1" href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a><a tabindex="-1" href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a><a tabindex="-1" href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a><a tabindex="-1" href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a><a tabindex="-1" href="https://t.me/Kistech_Admin" target="_blank" rel="noopener">ORDER AT KISTECH · @Kistech_Admin · 0982183015</a></div></div></div>
+<div class="bar"><a class="logo disp" href="#" aria-label="Kistech home">Kistech</a>
+<form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search Kistech" aria-label="Search Kistech" autocomplete="off"><button type="button" id="sb">Search</button></form>
+<button class="ic" id="wb" aria-label="Saved items">♥ Saved<b id="wc">0</b></button>
+<button class="ic" id="cb" aria-label="Open cart">Cart<b id="cc">0</b></button></div>
+<nav class="cats" id="cats" aria-label="Categories"></nav>
+</header>
+<main id="app"></main>
+<footer class="ft"><div class="orb"></div><div class="ftin">
+<div class="fbrand"><span class="logo disp">Kistech</span><p>Tech that <em>goes</em> with you</p><small>Stands, tools, fragrance and audio built to carry.</small><a class="go" href="https://t.me/Kistech_Admin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 3.6 2.6 11c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.3c.3-1.3-.5-1.9-1.3-1.8zM8.5 13.4l9.6-6c.5-.3.9-.1.5.2l-7.8 7-.3 3.2z"/></svg> Order on Telegram</a></div>
+<div><h4>Shop</h4><ul id="fshop"></ul></div>
+<div><h4>Get in touch</h4><ul>
+<li><a class="cc" href="https://t.me/Kistech_Admin" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 3.6 2.6 11c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.3c.3-1.3-.5-1.9-1.3-1.8zM8.5 13.4l9.6-6c.5-.3.9-.1.5.2l-7.8 7-.3 3.2z"/></svg></i><span><small>Order on Telegram</small><b>@Kistech_Admin</b></span></a></li>
+<li><a class="cc" href="tel:0982183015"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg></i><span><small>Call us</small><b>0982183015</b></span></a></li>
+<li><a class="cc" href="https://t.me/KistechET" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 3.6 2.6 11c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.3c.3-1.3-.5-1.9-1.3-1.8zM8.5 13.4l9.6-6c.5-.3.9-.1.5.2l-7.8 7-.3 3.2z"/></svg></i><span><small>Channel</small><b>@KistechET</b></span></a></li></ul></div>
+</div><div class="giant" aria-hidden="true">Kistech</div>
+<div class="fbot"><div class="fbi"><span>© 2026 Kistech · All prices in ETB</span><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button></div></div></footer>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Cart"><div class="dh"><h2 class="disp">Your cart</h2><button class="x" id="cx" aria-label="Close cart">×</button></div><div class="dl" id="dl"></div><div class="df" id="df"></div></aside>
+<button class="fcart" id="fc" aria-label="Open cart">Cart <b id="fcc">0</b></button>
+<div class="toast" id="ts" role="status"></div>
+<script>
+/* ===== SETTINGS (see the Start here sheet) =====
+   SHEET_CSV_URL: the "Publish to web" CSV link of the Products sheet. Leave empty to use the built-in products below.
+   ORDER_LOG_URL: the Apps Script web app link that records orders in the Orders sheet. Leave empty to skip recording. */
+var SHEET_CSV_URL="";
+var ORDER_LOG_URL="";
+var CUR="ETB ";
+var DEFAULT_P=[{"id": "stand", "short": "Laptop & Phone Stand", "cat": "Laptop stands", "name": "3-in-1 Portable Laptop & Phone Stand", "sub": "Designed for your pocket. Ultra-portable, foldable, with a strong magnetic holder for laptops, tablets and phones.", "price": 1999, "stock": "In stock", "imgs": ["images/stand-1.jpg", "images/stand-2.jpg", "images/stand-3.jpg", "images/stand-4.jpg", "images/stand-5.jpg", "images/stand-6.jpg"], "bul": ["3-in-1: laptop riser, magnetic phone or tablet stand, and tabletop tripod", "8 notched height levels from 10° to 33° to help posture and reduce neck strain", "Fits laptops 10–15.6\", tablets 8.3–13\" and phones", "Strong magnetic alignment for instant phone and tablet mounting", "Durable aluminum alloy with non-slip silicone grips and flip-out stopper hooks", "Open frame for airflow and cooling", "Folds to 21.8 cm (8.58 in) and slips into any bag or pocket"], "spec": [["Weight", "150 g"], ["Folded length", "21.8 cm / 8.58 in"], ["Angles", "10°, 15°, 19°, 22°, 25°, 28°, 31°, 33°"], ["Material", "Aluminum alloy, silicone grips"], ["Compatible with", "Laptops 10–15.6\", tablets 8.3–13\", phones"], ["Includes", "Stand and velvet travel pouch"]], "colors": ["Metallic Silver", "Luxury Golden"]}, {"id": "pen", "short": "Pen Screwdriver Set", "cat": "Tools", "name": "Pocket Pen Multi-Bit Screwdriver Set (Aluminum + Magnetic Bits)", "sub": "Aluminum pen body with pocket clip and hidden internal bit storage for quick everyday repairs.", "price": 1999, "stock": "In stock", "imgs": ["images/pen-1.jpg", "images/pen-2.jpg", "images/pen-3.jpg", "images/pen-4.jpg"], "bul": ["Magnetic CR-V bits pick up small screws and switch fast for hinges, brackets, gadgets and household fixes", "8 precision bits stored inside the handle", "Phillips #00, #0, #1, #2 and slotted 1/16\", 5/64\", 3/32\", 1/8\"", "Magnetic tip holds bits securely in place", "Pocket clip: clips like a pen, 4.25 in (10.8 cm) long", "Anodized aluminum body with non-slip knurled grip", "For laptops and electronics, eyeglasses and watches, home repairs and everyday carry"], "spec": [["Length", "4.25 in / 10.8 cm"], ["Bits", "8 (4 Phillips, 4 slotted)"], ["Body", "Anodized aluminum"], ["Features", "Magnetic tip, pocket clip, internal bit storage"]]}, {"id": "bakhoor", "short": "Bakhoor Burner", "cat": "Fragrance", "name": "Mini Portable Electric Incense & Bakhoor Burner (Rechargeable)", "sub": "Flameless ceramic heating warms bakhoor and oud in seconds with no charcoal, ash or smoke mess.", "price": 3499, "stock": "In stock", "imgs": ["images/bakhoor-1.jpg", "images/bakhoor-2.jpg", "images/bakhoor-3.jpg", "images/bakhoor-4.jpg"], "bul": ["Warms bakhoor and oud in seconds with zero charcoal, ash or smoke mess", "LED battery indicator and wrist strap", "Flameless ceramic heating gives quick, even fragrance release", "Burn oud and bakhoor anywhere: car, home, office and travel", "Closed-lid design for no mess", "USB Type-C rechargeable", "Pocket-sized and ultra-light at 105 g, with wrist strap", "Complete kit: burner, USB cable, wrist strap, cleaning brush, tweezers and spoon"], "spec": [["Weight", "105 g"], ["Size", "6 × 3 × 7.5 cm"], ["Heating", "Ceramic, flameless"], ["Charging", "USB Type-C"], ["In the box", "Burner, USB cable, wrist strap, brush, tweezers, spoon"]]}, {"id": "jbl", "short": "JBL Go 5 Speaker", "cat": "Audio", "name": "Original JBL Go 5 Portable Bluetooth Speaker (Black)", "sub": "JBL Pro Sound with ambient edge lighting, AirTouch stereo pairing and Auracast™ multi-speaker support.", "price": 9999, "stock": "Limited stock", "imgs": ["images/jbl-1.jpg", "images/jbl-2.jpg", "images/jbl-3.jpg", "images/jbl-4.jpg"], "bul": ["IP68 waterproof and dustproof", "Up to 10 hours of playtime", "Ambient edge lighting", "USB-C lossless audio", "AirTouch and Auracast™ support", "Pocket-sized at 0.23 kg (0.51 lbs) and drop-proof"], "spec": [["Brand", "JBL"], ["Model", "Go 5"], ["Weight", "0.23 kg / 0.51 lbs"], ["Protection", "IP68, drop-proof"], ["Battery", "Up to 10 hours"], ["Connectivity", "USB-C, AirTouch, Auracast™"]]}];
+var P=DEFAULT_P;
+function clean(s){return String(s||"").replace(/[<>]/g,"").trim()}
+function list(s){return s?clean(s).split("|").map(function(x){return x.trim()}).filter(Boolean):[]}
+function csv(t){var r=[],row=[],f="",q=false,i=0,c;for(;i<t.length;i++){c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);r.push(row);row=[];f=""}else f+=c}if(f!==""||row.length){row.push(f);r.push(row)}return r}
+function fromCsv(t){var r=csv(t);if(r.length<2)return null;var h=r[0].map(function(x){return x.toLowerCase().replace(/[^a-z0-9]/g,"")});var out=[];
+for(var i=1;i<r.length;i++){var o={};r[i].forEach(function(v,j){o[h[j]]=(v||"").trim()});
+var id=clean(o.id).toLowerCase().replace(/[^a-z0-9-]/g,"-");if(!id||/^(no|n|hide)$/i.test(o.show||"")||!(o.fullname||o.shortname))continue;
+var imgs=[];for(var k=1;k<=6;k++)if(o["image"+k])imgs.push(clean(o["image"+k]).replace(/"/g,"%22"));if(!imgs.length)continue;
+var pr=(o.price||"").replace(/[^0-9.]/g,"");
+out.push({id:id,short:clean(o.shortname||o.fullname),cat:clean(o.category)||"Other",name:clean(o.fullname||o.shortname),sub:clean(o.description),price:pr?Number(pr):null,stock:clean(o.stock)||"In stock",imgs:imgs,bul:list(o.highlights),spec:list(o.specs).map(function(s){var c=s.indexOf(":");return c>0?[s.slice(0,c).trim(),s.slice(c+1).trim()]:["",s]}),colors:o.colors?list(o.colors):undefined})}
+return out.length?out:null}
+var CATS=[],cat="All",q="",sort="f",qty=1,color="";
+var $=function(s){return document.querySelector(s)},app=$("#app"),qi=$("#q");
+function ld(k){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch(e){return[]}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var cart=ld("kc"),wish=ld("kw");
+var cust=(function(){try{var v=JSON.parse(localStorage.getItem("kcu"));if(v&&typeof v==="object")return{n:String(v.n||""),p:String(v.p||""),a:String(v.a||"")}}catch(e){}return{n:"",p:"",a:""}})();
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function by(id){return P.filter(function(p){return p.id===id})[0]}
+function money(p){return p.price!=null?CUR+Number(p.price).toLocaleString():"Message for price"}
+function toast(m){var t=$("#ts");t.textContent=m;t.className="toast on";clearTimeout(toast.t);toast.t=setTimeout(function(){t.className="toast"},2200)}
+function stk(p){return '<span class="tag '+(/limit/i.test(p.stock)?"lim":"in")+'">'+p.stock.toUpperCase()+'</span>'}
+function card(p){var h=wish.indexOf(p.id)>-1;return '<article class="card rv"><button class="heart" data-w="'+p.id+'" aria-pressed="'+h+'" aria-label="Save '+p.name+'">'+(h?"♥":"♡")+'</button><div class="tl"><a class="ph tilt" href="#'+p.id+'"><img src="'+(p.imgs[0])+'" alt=""></a></div>'+stk(p)+'<h3><a href="#'+p.id+'">'+p.name+'</a></h3><p class="sub">'+p.sub+'</p><p class="pr">'+money(p)+'</p><button class="btn" data-a="'+p.id+'">Add to cart</button></article>'}
+function ring(){var L=P.slice(0,8),j=0;while(L.length<4){L.push(P[j%P.length]);j++}var n=L.length,r=Math.max(1.15,0.6/Math.tan(Math.PI/n)+0.15).toFixed(2);return '<div class="ring" style="--n:'+n+';--r:'+r+'">'+L.map(function(p,i){return '<a class="face" style="--i:'+i+'" href="#'+p.id+'" aria-label="'+p.name+'"><img src="'+p.imgs[0]+'" alt=""></a>'}).join("")+'</div>'}
+function home(){var l=P.filter(function(p){var s=(p.name+" "+p.sub+" "+p.cat).toLowerCase();return (cat==="All"||(cat==="Saved ♥"?wish.indexOf(p.id)>-1:p.cat===cat))&&s.indexOf(q.toLowerCase())>-1});
+if(sort==="a")l.sort(function(a,b){return a.name.localeCompare(b.name)});
+var top=(q||cat!=="All")?"":'<section class="hero"><div><span class="pill">NOW AVAILABLE</span><h1>Tech that <em>goes</em> with you</h1><p>Stands, tools, fragrance and audio built to carry. Pick what you need and order in Telegram.</p><a class="btn wh" href="#shop" data-s="1">Shop now</a></div><div class="scene" id="sc"><div class="wob" id="wob">'+ring()+'</div><div class="glow"></div></div></section><div class="mq disp" aria-hidden="true"><div>'+new Array(14).join("KISTECH · NOW AVAILABLE · ")+'</div></div><section class="trust"><div class="rv"><b>Order in Telegram</b><span>Message @Kistech_Admin or call 0982183015 to confirm and order.</span></div><div class="rv"><b>Portable by design</b><span>Every product is pocket or bag friendly.</span></div><div class="rv"><b>Ask before you buy</b><span>Questions about fit or stock? We answer in chat.</span></div></section>';
+app.innerHTML=top+'<div class="hd" id="shop"><h2 class="disp">'+(q?"Results for “"+q.replace(/</g,"")+"”":cat==="All"?"All products":cat)+'</h2><label>Sort <select id="so"><option value="f"'+(sort==="f"?" selected":"")+'>Featured</option><option value="a"'+(sort==="a"?" selected":"")+'>Name A–Z</option></select></label></div>'+(l.length?'<div class="grid">'+l.map(card).join("")+'</div>':'<p class="empty">Nothing here yet. Try another search or category.</p>');
+document.title="Kistech: Portable Tech Store";fx()}
+function detail(p){qty=1;color=p.colors?p.colors[0]:"";var h=wish.indexOf(p.id)>-1;
+var col=p.colors?'<h4>Color: <span id="cl">'+color+'</span></h4><div class="opts" id="op">'+p.colors.map(function(c,i){return '<button data-k="'+c+'" aria-pressed="'+(i===0)+'">'+c+'</button>'}).join("")+'</div><hr>':"";
+app.innerHTML='<a class="crumb" href="#">‹ All products</a><div class="pd"><div class="gal"><div class="thumbs" id="th">'+p.imgs.map(function(k,i){return '<button data-i="'+k+'" aria-pressed="'+(i===0)+'" aria-label="Image '+(i+1)+'"><img src="'+(k)+'" alt=""></button>'}).join("")+'</div><div class="main"><img class="tilt" id="mi" src="'+(p.imgs[0])+'" alt="'+p.name+'"></div></div><div class="info">'+stk(p)+'<h1>'+p.name+'</h1><p class="sub">'+p.sub+'</p><hr>'+col+'<h4>About this item</h4><ul>'+p.bul.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul><hr><h4>Specifications</h4><table>'+p.spec.map(function(s){return '<tr><td>'+s[0]+'</td><td>'+s[1]+'</td></tr>'}).join("")+'</table></div><aside class="buy"><p class="pr">'+money(p)+'</p><p class="ok">'+p.stock+'</p><div class="qty"><button data-q="-1" aria-label="Less">−</button><span id="qv">1</span><button data-q="1" aria-label="More">+</button></div><button class="btn" data-a="'+p.id+'" data-d="1">Add to cart</button><button class="btn yl" data-b="'+p.id+'">Buy now</button><button class="btn ol" data-w="'+p.id+'" aria-pressed="'+h+'">'+(h?"♥ Saved":"♡ Save for later")+'</button></aside></div><div class="hd"><h2 class="disp">More from Kistech</h2></div><div class="grid">'+P.filter(function(x){return x.id!==p.id}).map(card).join("")+'</div>';
+document.title=p.name+" | Kistech";fx()}
+function route(){var p=by(location.hash.slice(1));if(p)detail(p);else home();if(location.hash!=="#shop")window.scrollTo(0,0)}
+function fx(){var els=document.querySelectorAll(".rv:not(.in)");if(!("IntersectionObserver"in window)){els.forEach(function(e){e.classList.add("in")});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+"ms";o.observe(e)})}
+function badges(){var nn=cart.reduce(function(n,i){return n+i.q},0);$("#cc").textContent=nn;$("#fcc").textContent=nn;$("#wc").textContent=wish.length}
+function add(id,n,c){var p=by(id);c=c||"";var f=cart.filter(function(i){return i.id===id&&i.c===c})[0];if(f)f.q+=n;else cart.push({id:id,c:c,q:n});sv("kc",cart);badges();toast(p.name+" added to cart")}
+function drawCart(){var dl=$("#dl"),df=$("#df");if(!cart.length){dl.innerHTML='<p class="empty">Your cart is empty.</p>';df.innerHTML='<button class="btn" data-x="1">Keep shopping</button>';return}
+var tot=0,all=true;dl.innerHTML=cart.map(function(it,i){var p=by(it.id);if(p.price!=null)tot+=p.price*it.q;else all=false;return '<div class="it"><img src="'+(p.imgs[0])+'" alt=""><div><b>'+(p.short||p.name)+'</b><small>'+(it.c?it.c+" · ":"")+money(p)+(it.q>1&&p.price!=null?" each, total "+CUR+(p.price*it.q).toLocaleString():"")+'</small><div class="qty"><button data-m="'+i+'" data-v="-1" aria-label="Less">−</button><span>'+it.q+'</span><button data-m="'+i+'" data-v="1" aria-label="More">+</button><button class="x" style="font-size:18px;margin-left:auto" data-r="'+i+'" aria-label="Remove">🗑</button></div></div></div>'}).join("");
+df.innerHTML=(all?'<p class="pr">Total: '+CUR+tot.toLocaleString()+'</p>':'<p class="sub">Prices are confirmed in Telegram.</p>')+'<div class="fm"><div class="r2"><input id="cn" type="text" autocomplete="name" placeholder="Full name" aria-label="Full name" value="'+esc(cust.n)+'"><input id="cp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number" aria-label="Phone number" value="'+esc(cust.p)+'"></div><input id="ca" type="text" autocomplete="street-address" placeholder="Delivery address (area, street, landmark)" aria-label="Delivery address" value="'+esc(cust.a)+'"></div><button class="btn" id="ck">Send order on Telegram</button><small class="sub">Your order is filled in for you. Just press Send in Telegram.</small>'}
+function summary(){var tot=0,all=true;var l=cart.map(function(i){var p=by(i.id);if(p.price!=null)tot+=p.price*i.q;else all=false;return i.q+" x "+(p.short||p.name)+(i.c?" ("+i.c.split(" ").pop()+")":"")+(p.price!=null?" = "+(p.price*i.q).toLocaleString():"")});return{l:l,tot:tot,all:all}}
+function orderId(){return "K-"+Date.now().toString(36).slice(-5).toUpperCase()}
+function orderText(id){var s=summary();return "NEW ORDER "+id+"\n\n"+s.l.join("\n")+(s.all?"\n\nTOTAL: "+s.tot.toLocaleString()+" ETB":"\n\nPrices to be confirmed")+"\n\nName: "+cust.n.trim()+"\nPhone: "+cust.p.trim()+"\nAddress: "+cust.a.trim()}
+function logOrder(id){if(!ORDER_LOG_URL||!window.fetch)return;var s=summary();try{fetch(ORDER_LOG_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({id:id,name:cust.n.trim(),phone:cust.p.trim(),address:cust.a.trim(),items:s.l.join("\n"),total:s.all?s.tot:""})}).catch(function(){})}catch(x){}}
+function openCart(o){$("#dr").classList.toggle("open",o);$("#ov").classList.toggle("open",o);if(o)drawCart()}
+document.addEventListener("click",function(e){var t=e.target.closest("button,a");if(!t)return;var d=t.dataset;
+if(d.a){add(d.a,d.d?qty:1,color);return}
+if(d.b){add(d.b,qty,color);openCart(true);return}
+if(d.w){var i=wish.indexOf(d.w);if(i>-1)wish.splice(i,1);else{wish.push(d.w);toast("Saved for later")}sv("kw",wish);badges();if(by(location.hash.slice(1)))detail(by(location.hash.slice(1)));else home();return}
+if(d.q){qty=Math.max(1,qty+Number(d.q));$("#qv").textContent=qty;return}
+if(d.i){$("#mi").src=(d.i);document.querySelectorAll("#th button").forEach(function(x){x.setAttribute("aria-pressed",x===t)});return}
+if(d.k){color=d.k;$("#cl").textContent=color;document.querySelectorAll("#op button").forEach(function(x){x.setAttribute("aria-pressed",x===t)});return}
+if(d.c){cat=d.c;q="";qi.value="";drawCats();if(location.hash.length>1)location.hash="";else{home();window.scrollTo(0,0)}return}
+if(d.m){var it=cart[d.m];it.q+=Number(d.v);if(it.q<1)cart.splice(d.m,1);sv("kc",cart);badges();drawCart();return}
+if(d.r){cart.splice(d.r,1);sv("kc",cart);badges();drawCart();return}
+if(d.x||t.id==="cx"){openCart(false);return}
+if(d.s){e.preventDefault();$("#shop").scrollIntoView();return}
+if(t.id==="cb"||t.id==="fc"){openCart(true);return}
+if(t.id==="wb"){cat="Saved ♥";q="";drawCats();if(location.hash.length>1)location.hash="";else home();return}
+if(t.id==="ck"){var miss=[["cn","n"],["cp","p"],["ca","a"]].filter(function(f){return !(cust[f[1]]||"").trim()});if(miss.length){miss.forEach(function(f){$("#"+f[0]).classList.add("bad")});$("#"+miss[0][0]).focus();toast("Please fill in your name, phone and address");return}var id=orderId(),txt=orderText(id);try{navigator.clipboard.writeText(txt)}catch(x){}logOrder(id);toast("Opening Telegram. Just press Send.");var url="https://t.me/Kistech_Admin?text="+encodeURIComponent(txt);if(/Android|iPhone|iPad/i.test(navigator.userAgent))location.href=url;else window.open(url,"_blank","noopener")}});
+$("#ov").onclick=function(){openCart(false)};
+document.addEventListener("input",function(e){var m={cn:"n",cp:"p",ca:"a"}[e.target.id];if(m){cust[m]=e.target.value;try{localStorage.setItem("kcu",JSON.stringify(cust))}catch(x){}e.target.classList.remove("bad")}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")openCart(false)});
+document.addEventListener("change",function(e){if(e.target.id==="so"){sort=e.target.value;home()}});
+var fine=window.matchMedia&&matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(fine){document.addEventListener("mousemove",function(e){var t=e.target.closest&&e.target.closest(".tilt");if(t){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform="rotateY("+x*16+"deg) rotateX("+-y*16+"deg) scale(1.04)"}
+var s=e.target.closest&&e.target.closest("#sc");if(s){var b=s.getBoundingClientRect();$("#wob").style.setProperty("--rx",(-8-((e.clientY-b.top)/b.height-.5)*26)+"deg")}});
+document.addEventListener("mouseout",function(e){var t=e.target.closest&&e.target.closest(".tilt");if(t)t.style.transform=""})}
+function buildCats(){var c=["All"];P.forEach(function(p){if(c.indexOf(p.cat)<0)c.push(p.cat)});c.push("Saved ♥");CATS=c;if(CATS.indexOf(cat)<0)cat="All"}
+function drawCats(){$("#cats").innerHTML=CATS.map(function(c){return '<button data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>'}).join("");var f=$("#fshop");if(f)f.innerHTML=CATS.filter(function(c){return c.indexOf("Saved")!==0}).map(function(c){return '<li><button data-c="'+esc(c)+'">'+(c==="All"?"All products":esc(c))+'</button></li>'}).join("")}
+function prune(){cart=cart.filter(function(i){return by(i.id)});wish=wish.filter(function(w){return by(w)});sv("kc",cart);sv("kw",wish)}
+function refresh(np){if(JSON.stringify(np)===JSON.stringify(P))return;P=np;sv("kp",np);prune();buildCats();drawCats();badges();var h=location.hash.slice(1);if(h&&!by(h)){location.hash="";return}if(!h)home()}
+function loadSheet(){if(!SHEET_CSV_URL||!window.fetch)return;fetch(SHEET_CSV_URL+(SHEET_CSV_URL.indexOf("?")>-1?"&":"?")+"t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():Promise.reject()}).then(function(t){var np=fromCsv(t);if(np)refresh(np)}).catch(function(){})}
+function search(){q=qi.value;cat="All";drawCats();if(location.hash.length>1)location.hash="";else home()}
+qi.addEventListener("input",search);$("#sb").onclick=search;
+window.addEventListener("scroll",function(){$("#fc").classList.toggle("on",window.scrollY>260)},{passive:true});
+window.addEventListener("hashchange",route);
+if(SHEET_CSV_URL){try{var cp=JSON.parse(localStorage.getItem("kp"));if(Array.isArray(cp)&&cp.length)P=cp}catch(e){}}
+prune();buildCats();drawCats();badges();route();loadSheet();
+</script>
+</body>
+</html>
